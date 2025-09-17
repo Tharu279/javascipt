@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    .img{
+      width: 300px;
+      height: 300px;
+      margin-left: 40%;
+    
+     
+
+    }
+    .btn{
+      width: 300px;
+      height: 100px;
+      margin-left: 40%;
+    }
+    img{
+      width: 100%;
+      height: 100%;
+      border-radius: 50px;
+    }
+  </style>
+</head>
+<body>
+  <div class="img">
+  <h1>image</h1>
+  <img  id="image" src="https://wallpapercave.com/wp/wp6734473.jpg" alt="">
+  <br>
+  </div>
+  <div class="btn">
+  <button onclick="inc()">+</button>
+  <button onclick="dec()">-</button>
+  <button onclick="reset()">reset</button>
+  </div>
+  <script>
+    let image=document.getElementById("image");
+    let width=300;
+    let height=300;
+    function inc(){
+      image.style.width=width+"px";
+      image.style.height=height+"px";
+      width+=10;
+      height+=10;
+
+    }
+    function dec(){
+      image.style.width=width+"px";
+      image.style.height=height+"px";
+      width-=10;
+      height-=10;
+
+    }
+    function reset(){
+      width=300
+      height=300
+      image.style.width=width+"px";
+      image.style.height=height+"px";
+
+    }
+  </script>
+  
+ 
+  
+</body>
+</html>
