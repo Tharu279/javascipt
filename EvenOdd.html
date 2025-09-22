@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    .container{
+      border: 2px solid red;
+      border-radius: 10px;
+      background-color: lightcoral;
+      height: 400px;
+      width: 400px;
+
+    }
+    .num{
+      
+      width: 200px;
+      height: 100px;
+      font-size: 50px;
+      margin-left: 200px;
+    }
+    button{
+      margin-left: 190px;
+      padding: 10px;
+      border-radius: 10px;
+    }
+    h1{
+      margin-left: 90px;
+    }
+    h2{
+      margin-left: 170px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>checking the number</h1>
+    <br>
+    <div class="num">0</div>
+    <button onclick="check()">check</button>
+     <h2 id="say">number is</h2>
+
+
+     <script>
+      let n=document.getElementById("num");
+      let s=document.getElementById("say");
+      let is_check=true;
+      function check(is_check){
+       if(is_check){
+        n.textContent++
+       }
+        }
+
+      
+     </script>
+  </div>
+  
+</body>
+</html>

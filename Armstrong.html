@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Armstrong Numbers</title>
+  <style>
+    .armstrong{
+      width: 400px;
+      height: auto;
+      border: 2px solid red;
+      background-color: azure;
+      padding: 10px;
+    }
+    #num {
+      margin-top: 10px;
+      font-size: 18px;
+      color: blue;
+    }
+  </style>
+</head>
+<body>
+  <div class="armstrong">
+    <h1>Armstrong Numbers</h1>
+    <div class="arm">
+      <div id="num">0-500</div>
+      <button onclick="arms()">Show Armstrong Range </button>
+    </div>
+  </div>
+
+  <script>
+    function arms(){
+      let result = [];
+      for (let n = 0; n <= 500; n++) {
+        let digits = n.toString().split('');
+        let power = digits.length;
+        let sum = digits.reduce((acc, d) => acc + Math.pow(parseInt(d), power), 0);
+        
+        if (sum === n) {
+          result.push(n);
+        }
+      }
+      document.getElementById("num").textContent = "Armstrong numbers:  " + result.join(", ");
+    }
+  </script>
+</body>
+</html>
