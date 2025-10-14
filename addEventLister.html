@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <div class="bg">
+    <h1>counter</h1>
+    <p id=" num">0</p>
+    <button id="inc">+</button>
+    <button id="dec">-</button>
+  </div>
+  <script>
+    let num=document.getElementById("num")
+     let inc=document.getElementById("inc")
+    let count=0;
+    inc.addEventListener("click",function(){
+      count++
+      num.textContent=count
+    })
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    *{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+}
+
+.bg{
+    background-color:lightgreen;
+    height:100vh;
+    width:100vw;
+    display:flex;
+    justify-content: center;
+    align-items:center;
+}
+
+.card{
+    background-color:linen;
+    height:300px;
+    width:400px;
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items:center;
+    border-radius:30%;
+    padding: 5px;
+}
+
+.heading{
+    font-size:40px;
+    font-weight:600;
+    font-family: sans-serif;
+    color:royalblue;
+}
+
+.timer{
+    font-size:50px;
+    font-weight:500;
+    font-family: sans-serif;
+    color:green;
+}
+
+.btn{
+    width:120px;
+    height:35px;
+    background-color:black;
+    color:white;
+    border-radius:10px;
+    border:none;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+  </style>
+</head>
+<body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="bg">
+        <div class="card">
+            <h1 class="heading">Stop Watch</h1>
+            <p class="timer" id="timer">00:00</p>
+            <div>
+                <button class="btn" onclick="startBtn()">Start</button>
+                <button class="btn" onclick="resetBtn()">reset</button>
+                <button class="btn" onclick="stopBtn()">Stop</button>
+            </div>
+        </div>
+    </div>
+   
+
+  <script>
+    let timer = document.getElementById("timer");
+let seconds=0;
+let minutes=0
+let time;
+let is_time_running=false;
+function startBtn(){
+    if(is_time_running){
+        return
+    }
+    is_time_running = true;
+    time = setInterval(function(){
+        seconds++;
+        if(seconds==60){
+            minutes++;
+            seconds=0;
+        }
+        let min;
+        let sec;
+        if(minutes<10){
+            min="0"+minutes
+        }else{
+            min=minutes
+        }
+
+        if(seconds<10){
+            sec="0"+seconds
+        }else{
+            sec=seconds
+        }
+        timer.textContent = min+":"+sec
+    },1000)
+}
+
+function stopBtn(){
+    clearInterval(time)
+    is_time_running=false;
+
+}
+
+function resetBtn(){
+    minutes=0;
+    seconds=0;
+    timer.textContent = "00:00";
+    clearInterval(time)
+    is_time_running=false;
+}
+
+
+  </script>
+</body>
+</html>

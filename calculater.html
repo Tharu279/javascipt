@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    .container{
+      width: 210px;
+      height: 300px;
+      border: 2px solid red;
+      border-radius: 20px;
+      background-color: rgb(37, 3, 7);
+    }
+    input{
+       width: 204px;
+       height: 30px;
+       border-radius: 20px;
+    }
+    .num1{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 7px;
+      
+    }
+    .num{
+      width: 40px;
+      height: 40px;
+      border: 1px solid green;
+      border-radius: 20px;
+      color: white;
+      background-color: rgb(70, 8, 8);
+      
+    }
+    p{
+      padding-left: 10px;
+      
+    }
+    .color-1{
+      color: black;
+      background-color: rgb(195, 213, 228);
+    }
+    .color{
+      color: aliceblue;
+      background-color: orange;
+    }
+    @media(orientation: portrait){
+     .container{
+      width: 310px;
+      height: 300px;
+      border: 2px solid red;
+      border-radius: 20px;
+      background-color: rgb(37, 3, 7);
+    }
+    input{
+       width: 204px;
+       height: 30px;
+       border-radius: 20px;
+    }
+    .num1{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 7px;
+      
+    }
+    .num{
+      width: 40px;
+      height: 40px;
+      border: 1px solid green;
+      border-radius: 20px;
+      color: white;
+      background-color: rgb(70, 8, 8);
+      
+    }
+    p{
+      padding-left: 10px;
+      
+    }
+    .color-1{
+      color: black;
+      background-color: rgb(195, 213, 228);
+    }
+    .color{
+      color: aliceblue;
+      background-color: orange;
+    }
+    }
+
+  </style>
+  
+</head>
+<body>
+  <div class="container">
+    <div>
+      <input type="text" id="input" placeholder="welcome to calaculator" readonly>
+    </div>
+    
+      
+      
+  
+<div class="num1">
+   
+        <div class="num color-1"><p>AC</p></div>
+        <div class="num color-1"><p><-</p></div>
+        <div class="num color-1"><p>%</p></div>
+        <div class="num color"><p>/</p></div>
+     
+    
+    
+    
+        <div class="num"><p>7</p></div>
+        <div class="num"><p>8</p></div>
+        <div class="num"><p>9</p></div>
+        <div class="num color"><p>*</p></div>
+     
+    
+    
+   
+        <div class="num"><p>4</p></div>
+        <div class="num"><p>5</p></div>
+        <div class="num"><p>6</p></div>
+        <div class="num color"><p>-</p></div>
+
+
+        <div class="num"><p>1</p></div>
+        <div class="num"><p>2</p></div>
+        <div class="num"><p>3</p></div>
+        <div class="num color"><p>+</p></div>
+
+        <div class="num"><p>0</p></div>
+        <div class="num"><p>00</p></div>
+        <div class="num"><p>.</p></div>
+        <div class="num color"><p>=</p></div>
+     
+    </div>
+    
+  </div>
+  <script>
+    let btn=document.getElementsByClassName("num");
+    let input=document.getElementById("input")
+    let str=""
+    let btns=["1","2","3","4","5","6","7","8","9","0","00","+","-","*","/","%","."]
+    let symbol=["*","-","/","+","%"]
+    for(let i of btn){
+      
+     i.onclick=function(){
+      let text=i.textContent
+      if(btns.includes(text)){
+        str+=text;
+        
+      } 
+    
+      else if(text=="AC"){
+        str=""
+      } 
+      else if(text=="="){
+        str=eval(str)
+        
+      } 
+      else{
+        str=str.slice(0,str.length-1);
+      } 
+      input.value=str;
+      if(btns==symbol){
+        return
+      }
+    }
+  }
+    
+  </script>
+</body>
+</html>

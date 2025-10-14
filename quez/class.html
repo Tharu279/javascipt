@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+    <div id="bg" >
+      <button class="bg">red</button>
+      <button class="bg">green</button>
+      <button class="bg">blue</button>
+    </div>
+
+    <script>
+      let bg=document.getElementsByClassName("bg")
+      let b=document.getElementById("bg")
+
+ 
+      for(let i of bg){
+        i.onclick=function(){
+          if(i.textContent=="red"){
+            
+            b.style.backgroundColor="red"
+          }
+          else if(i.textContent=="green"){
+            
+            b.style.backgroundColor="green"
+        }
+        else{
+            
+            b.style.backgroundColor="blue"
+      }
+     
+    }
+    
+  }
+    </script>
+  
+</body>
+</html>

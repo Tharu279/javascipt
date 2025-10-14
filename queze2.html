@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <div>
+  <div id="instruction-container">
+    <h1>Instruction</h1>
+    <p>for every correct answer you will get 2 marks</p>
+    <p>every wrong answer you loss 1 mark</p>
+    <p>total time is 10 minutes</p>
+     
+  </div>
+
+  <div id="question-container">
+       <h1 id="question">Questions</h1> 
+       <button class="option">option-1</button>
+       <button class="option">option-2</button>
+       <button class="option">option-3</button>
+       <button class="option">option-4</button>
+  </div>
+
+  <div id="result-container">
+    <h1 id="result">result</h1>
+  </div>
+<button id="startbtn">start</button>
+  </div>
+
+<script>
+
+
+let questions=[
+{
+
+question:"what is js?",
+        options:["java","python","oracle","javascript"],
+        correct_option:"javascript"
+    },
+    {
+        question:"what is css?",
+        options:["java","python","cascading style sheet","javascript"],
+        correct_option:"cascading style sheet"
+    },
+    {
+        question:"what is Html?",
+        options:["html","python","oracle","javascript"],
+        correct_option:"html"
+    },
+    {
+        question:"what is js?",
+        options:["java","javascript","oracle","none of the above"],
+        correct_option:"javascript"
+    },
+]
+
+
+  let instructionContainer=document.getElementById("instruction-container")
+  let questionContainer=document.getElementById("question-container")
+  let resultContainer=document.getElementById("result-container")
+  let startbtn=document.getElementById("startbtn")
+  let question=document.getElementById("question")
+  let option=document.getElementsByClassName("option")
+  let result = document.getElementById("result")
+  let questionCount=0
+  let mark=0
+
+
+  questionContainer.style.display="none"
+  resultContainer.style.display="none"
+  instructionContainer.style.display="block"
+
+  startbtn.onclick=function(){
+    if(questionCount==questions.length){
+       questionContainer.style.display="none"
+  resultContainer.style.display="block"
+  instructionContainer.style.display="none"
+   startbtn.textContent="thank you"
+   result.textContent="marks  "+mark
+      return
+     
+    }
+
+   instructionContainer.style.display="none"
+  resultContainer.style.display="none"
+  questionContainer.style.display="block"
+
+  startbtn.textContent="next"
+  question.textContent=questions[questionCount].question;
+ 
+ for(let i=0;i<4;i++){
+  option[i].textContent=questions[questionCount].options[i]
+  option[i].style.backgroundColor="white"
+  option[i].style.color="black"
+  option[i].disabled=false
+ }
+  questionCount++
+
+  }
+  
+  for(let option of options){
+    option.onclick=function(){
+        if(option.textContent == questions[questionCount-1].correct_option){
+            option.style.backgroundColor = "green";
+            marks+=2;
+        }else{
+            option.style.backgroundColor = "red";
+            for(let option of options){
+                if(option.textContent == questions[questionCount-1].correct_option){
+                    option.style.backgroundColor = "green";
+                }
+            }
+            marks-=1;
+        }
+        for(let i of options){
+            i.disabled = true;
+        }
+       
+    }
+}
+
+</script>
+
+
+
+
+
+
+
+</body>
+</html>

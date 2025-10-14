@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <div id="card">
+    <button class="bg" > blue</button>
+    <button class="bg" >green</button>
+    <button class="bg" >red</button>
+    <button class="bg" >orange</button>
+  </div>
+  <script>
+    let bg=document.getElementsByClassName("bg");
+    let card=document.getElementById("card");
+    for(let i of bg){
+      i.onclick=function(){
+        if(i.textContent==blue){
+          bg.style.backgroundColor="blue"
+        }
+      }
+    }
+  </script>
+</body>
+</html>

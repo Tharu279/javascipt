@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    .container{
+      width: 300px;
+      height: 300px;
+      border: 2px solid red;
+      background-color: aqua;
+      
+    }
+    #pattern{
+      font-weight: bold;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1> print the pattern </h1>
+    <div id="pattern">*</div>
+
+  
+    <button onclick="bun()">patten</button>
+      
+    <script>
+      let pattern=document.getElementById("pattern");
+      function bun(){
+        let result="";
+        let a=7;
+        for(let i=0;i<a;i++){
+          for(let j=0;j<a;j++){
+            if(i===j || i+j===a-1){
+              result+="*";
+
+            }
+            else{
+              result+=" ";
+
+            }
+          }
+            result+="\n";
+          }
+          pattern.innerText=result;
+        
+      }
+
+    </script>
+  </div>
+</body>
+</html>
